@@ -70,9 +70,9 @@ Eleven of the benchmarks run long enough to measure well, between 45 ms and 5.6 
 
 The other five benchmarks take under 30 ms per iteration, and their timings scatter about three times as much. On those, Redline and wazero both came out ahead of Wasmtime on average, so counting them brings the averages down to 1.09x to 1.23x for Redline and 1.14x to 1.32x for wazero.
 
-Here are the actual timings from the latest run. Redline came within 20% of Wasmtime on five of the eleven. The gap is widest on matrix, seqhash, sieve and ed25519, which trailed Wasmtime by 1.4x to 2.1x in every run, and on ctype in three runs out of four.
+Here are the actual timings from the fourth run. Redline came within 20% of Wasmtime on five of the eleven. The gap is widest on matrix, seqhash, sieve and ed25519, which trailed Wasmtime by 1.4x to 2.1x in every run, and on ctype in three runs out of four.
 
-![Dot plot, on a log scale, of execution time per iteration for 11 benchmarks in the latest run, comparing Wasmtime, Redline and wazero. Redline's time divided by Wasmtime's ranges from 0.99x on random to 1.93x on matrix. For example, matrix takes 150 ms on Wasmtime and 289 ms on Redline, and ed25519 takes 2.85 s and 4.92 s.](redline-execution-time.png)
+![Dot plot, on a log scale, of execution time per iteration for 11 benchmarks in the fourth run, comparing Wasmtime, Redline and wazero. Redline's time divided by Wasmtime's ranges from 0.99x on random to 1.93x on matrix. For example, matrix takes 150 ms on Wasmtime and 289 ms on Redline, and ed25519 takes 2.85 s and 4.92 s.](redline-execution-time.png)
 
 Some of the gap comes from the checks described above. Redline's code checks every memory access against the memory's current size, where Wasmtime, on 64-bit platforms, lets guard pages in virtual memory catch out-of-bounds accesses instead. It checks for interruption at every function entry and loop iteration, which Wasmtime's default configuration doesn't. And even a direct call goes through a table of function pointers, with a trap check when it returns. The pipelines differ too: Cranelift turns its own intermediate representation into machine code, and Redline feeds it through its own Wasm translator, written in Java, with an older Cranelift release than Wasmtime 51 uses. We haven't measured how much each of these costs, and that's where we're looking next.
 
@@ -84,7 +84,7 @@ JRuby can also load Prism as a native library, through jnr-ffi, but it doesn't s
 
 Prism is opt-in, as an alternative to JRuby's default parser. Start JRuby with `-Xparser.prism.wasm=true`, or with `-Xparser.prism=true` when no `libprism` is installed. On any of the six platforms, your Ruby code is then parsed by machine code that Cranelift generated at build time, loaded from a plain JAR.
 
-It works as a drop-in alternative. We timed it against JRuby's default parser on GitHub-hosted runners like the ones above, with JRuby 10.1.3.0 on Java 25, parsing the 825 Ruby files of JRuby's own standard library. In a freshly started JRuby, Prism on Redline got through its first pass of them 1.6x to 2.4x as fast as the default parser. Once the JVM has warmed up, the two run at about the same speed, provided Prism's Wasm module is built for speed (`-O2`) instead of for size (`-Oz`), as it ships today.
+It works as a drop-in alternative. We timed it against JRuby's default parser on GitHub-hosted runners like the ones above, with JRuby 10.1.3.0 on Java 25, parsing the 825 Ruby files of JRuby's own standard library. In a freshly started JRuby, Prism on Redline got through its first pass of them 1.6x to 2.4x as fast as the default parser. Once the JVM has warmed up, the two run at about the same speed, with Prism's Wasm module built for speed (`-O2`) rather than for size (`-Oz`).
 
 ## Turning it on
 
