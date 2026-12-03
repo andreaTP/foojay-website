@@ -84,7 +84,7 @@ JRuby can also load Prism as a native library, through jnr-ffi, but it doesn't s
 
 Prism is opt-in, as an alternative to JRuby's default parser. Start JRuby with `-Xparser.prism.wasm=true`, or with `-Xparser.prism=true` when no `libprism` is installed. On any of the six platforms, your Ruby code is then parsed by machine code that Cranelift generated at build time, loaded from a plain JAR.
 
-It works as a drop-in alternative. We timed it against JRuby's default parser on GitHub-hosted runners like the ones above, with JRuby 10.1.3.0 on Java 25, parsing the 825 Ruby files of JRuby's own standard library. In a freshly started JRuby, Prism on Redline got through its first pass of them 1.6x to 2.4x as fast as the default parser. Once the JVM has warmed up, the two run at about the same speed, with Prism's Wasm module built for speed (`-O2`) rather than for size (`-Oz`).
+It works as a drop-in alternative. We timed it against JRuby's default parser on GitHub-hosted runners like the ones above, with JRuby 10.1.3.0 on Java 25, parsing the 825 Ruby files of JRuby's own standard library. In a freshly started JRuby, Prism on Redline got through its first pass of them 1.6x to 2.4x as fast as the default parser. Once the JVM has warmed up, the default parser pulls ahead, and Prism takes 1.3x to 1.5x as long.
 
 ## Turning it on
 
