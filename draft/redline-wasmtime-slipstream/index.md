@@ -15,6 +15,8 @@ related_posts:
   - "rust-jvm"
 ---
 
+![Duke water-skiing behind the Wasmtime boat](duke-water-skiing-behind-wasmtime.jpg)
+
 In May we wrote that Endive's first major milestone was bringing in Redline, a native compiler built on [Cranelift](https://cranelift.dev/), the compiler backend inside [Wasmtime](https://wasmtime.dev/). The promise was "native-speed execution *and* the pure-Java packaging story", as we put it in [A New Generation of Java Libraries Is Born](https://foojay.io/today/a-new-generation-of-java-libraries-is-born-wasm-becomes-the-implementation-detail/). When [Endive 1.0](https://foojay.io/today/endive-1-0-wasm/) shipped in June, Redline was still "in the works".
 
 It has shipped since. Redline arrived in Endive 1.1.0 in September, and [Endive 1.3.0](https://endive.run/blog/endive-1.3.0/), out in November, is the third release to carry it. So we raced Redline on Wasmtime's home track, its own benchmark suite. Wasmtime still crossed the line first, but Redline finished in its slipstream, side by side with [wazero](https://wazero.io/), with no native library to install.
