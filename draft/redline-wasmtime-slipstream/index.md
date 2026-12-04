@@ -126,7 +126,7 @@ Since the fallback to bytecode is silent, the generated class tells you which pa
 boolean usingNativeCode = MyModule.nativeProvider().isPresent();
 ```
 
-There's one exception to "nothing changes": if your module imports a memory, a table or a global, create it through `MyModule.imports()`. Modules that declare their own memory, as most WASI modules do, need no change.
+One thing does change: if your module imports a memory, a table or a global, create it through `MyModule.imports()`. Modules that declare their own memory, as most WASI modules do, need no change.
 
 ## Good to know
 
