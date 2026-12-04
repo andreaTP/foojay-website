@@ -45,6 +45,8 @@ At runtime, nothing compiles your module. The generated class picks the machine 
 - on Java 25 and later, through the Panama Foreign Function & Memory API, with the runner as your only extra dependency;
 - on Java 11 and later, through [jffi](https://github.com/jnr/jffi), which you add next to the runner.
 
+The Panama runner's core is what James Hamilton's [Java Hello World, Native Edition](https://www.javaadvent.com/2026/12/java-hello-world-native-edition.html) on JVM Advent builds step by step: copy machine code into memory, make that memory executable, and call it through FFM. That post assembles its x86_64 instructions by hand. In Redline, Cranelift writes them.
+
 On any other platform, or with no runner on the classpath, Endive quietly runs the bytecode instead. The same JAR can run natively on one machine and as bytecode on another, and the code that uses it is the same either way. You don't write JNI, install a native toolchain or build a shared library for each platform. You publish one JAR.
 
 ## Native, without the native library
